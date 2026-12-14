@@ -1,0 +1,737 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #ffffff;
+}
+
+header {
+    background: #14243d;
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 2px solid #38bdf8;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.welcome {
+    background: #172943;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #334e70;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #7dd3fc;
+}
+
+p, li {
+    line-height: 1.8;
+    color: #dbeafe;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+.status {
+    margin-top: 25px;
+    padding: 12px;
+    background: #123b35;
+    border-left: 4px solid #22c55e;
+    color: #86efac;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}label {
+    display: block;
+    margin-top: 15px;
+    color: #7dd3fc;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#powerResult,
+#energyResult {
+    margin-top: 15px;
+    color: #86efac;
+    font-weight: bold;
+}.science {
+    margin-top: 30px;
+    border-top: 2px solid #38bdf8;
+}
+
+.science ul {
+    margin-top: 15px;
+    padding-left: 25px;
+}
+
+.science p {
+    margin-top: 10px;
+}comparison {
+    margin-top: 30px;
+    border-top: 2px solid #38bdf8;
+}
+
+.mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#modeInfo {
+    background: #0b1220;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#modeInfo h3 {
+    color: #38bdf8;
+    margin-top: 0;
+}material-section,
+.deposition-section {
+    margin-top: 30px;
+    border-top: 2px solid #38bdf8;
+}
+
+.material-section select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+}
+
+#materialInfo {
+    margin-top: 20px;
+    padding: 20px;
+    background: #0b1220;
+    border-radius: 8px;
+    border: 1px solid #334e70;
+}
+
+#thicknessResult {
+    margin-top: 20px;
+    color: #86efac;
+    font-weight: bold;
+}.virtual-lab {
+    margin-top: 30px;
+    border-top: 2px solid #38bdf8;
+}
+
+.chamber {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 330px;
+    margin: 30px auto;
+    background: radial-gradient(circle, #243b59, #07111f);
+    border: 4px solid #64748b;
+    border-radius: 45px;
+    box-shadow: inset 0 0 35px #000;
+    perspective: 700px;
+    overflow: hidden;
+}
+
+.target {
+    position: absolute;
+    top: 35px;
+    left: 25%;
+    width: 50%;
+    height: 24px;
+    background: #94a3b8;
+    color: #07111f;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px;
+    border-radius: 5px;
+}
+
+.substrate {
+    position: absolute;
+    bottom: 35px;
+    left: 25%;
+    width: 50%;
+    height: 18px;
+    background: #38bdf8;
+    color: #07111f;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.plasma {
+    position: absolute;
+    top: 85px;
+    left: 30%;
+    width: 40%;
+    height: 150px;
+    background: radial-gradient(ellipse, #38bdf8aa, #2563eb22, transparent);
+    filter: blur(8px);
+    opacity: 0;
+}
+
+.plasma.active {
+    opacity: 1;
+    animation: plasmaGlow 1.5s infinite alternate;
+}
+
+@keyframes plasmaGlow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.ion {
+    position: absolute;
+    color: #facc15;
+    font-size: 13px;
+    font-weight: bold;
+    opacity: 0;
+}
+
+.plasma.active ~ .ion {
+    opacity: 1;
+    animation: ionMove 2s infinite linear;
+}
+
+.ion-one {
+    left: 35%;
+    top: 80px;
+}
+
+.ion-two {
+    left: 50%;
+    top: 110px;
+    animation-delay: 0.5s;
+}
+
+.ion-three {
+    left: 65%;
+    top: 90px;
+    animation-delay: 1s;
+}
+
+@keyframes ionMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(120px); }
+}
+
+.lab-note {
+    color: #facc15;
+    margin-top: 15px;
+    font-size: 13px;
+}.virtual-lab {
+    margin-top: 30px;
+    border-top: 2px solid #38bdf8;
+}
+
+.chamber {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 330px;
+    margin: 30px auto;
+    background: radial-gradient(circle, #243b59, #07111f);
+    border: 4px solid #64748b;
+    border-radius: 45px;
+    overflow: hidden;
+}
+
+.target {
+    position: absolute;
+    top: 35px;
+    left: 25%;
+    width: 50%;
+    height: 25px;
+    background: #94a3b8;
+    color: #07111f;
+    text-align: center;
+}
+
+.substrate {
+    position: absolute;
+    bottom: 35px;
+    left: 25%;
+    width: 50%;
+    height: 20px;
+    background: #38bdf8;
+    color: #07111f;
+    text-align: center;
+}
+
+.plasma {
+    position: absolute;
+    top: 85px;
+    left: 30%;
+    width: 40%;
+    height: 150px;
+    background: radial-gradient(ellipse, #38bdf8aa, transparent);
+    opacity: 0;
+}
+
+.plasma.active {
+    opacity: 1;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.ion {
+    position: absolute;
+    color: #facc15;
+    opacity: 0;
+}
+
+.plasma.active ~ .ion {
+    opacity: 1;
+    animation: ionMove 2s infinite linear;
+}
+
+.ion-one { left: 35%; top: 80px; }
+.ion-two { left: 50%; top: 100px; }
+.ion-three { left: 65%; top: 90px; }
+
+@keyframes ionMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(120px); }
+}/* Sputtering Mode Controls */
+
+.mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#sputteringModeInfo {
+    background: #0b1220;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+#sputteringModeInfo h3 {
+    color: #38bdf8;
+}
+
+/* Schematic magnetic field visualization */
+
+.chamber.magnetron-mode::before,
+.chamber.magnetron-mode::after {
+    content: "";
+    position: absolute;
+    left: 27%;
+    width: 46%;
+    height: 100px;
+    border: 2px dashed #facc15;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.chamber.magnetron-mode::before {
+    top: 35px;
+}
+
+.chamber.magnetron-mode::after {
+    top: 65px;
+    transform: scaleX(0.85);
+}
+
+.chamber.magnetron-mode .plasma {
+    background: radial-gradient(
+        ellipse,
+        #38bdf8dd,
+        #2563eb55,
+        transparent
+    );
+}
+
+.chamber.magnetron-mode .target {
+    box-shadow: 0 0 15px #facc15;
+}/* Advanced Research Calculators */
+.research-section hr {
+    border: 0;
+    border-top: 1px solid #38bdf8;
+    margin: 25px 0;
+}
+
+.research-section input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin: 8px 0 15px;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    background: #071a2e;
+    color: white;
+}
+
+.research-section button {
+    margin: 8px 0;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #38bdf8;
+    color: #07111f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.research-section button:hover {
+    background: #7dd3fc;
+}
+
+.research-section p[id$="Result"] {
+    color: #7dd3fc;
+    font-weight: bold;
+    margin: 12px 0 20px;
+}/* Research Objectives and System Architecture */
+
+.system-flow {
+    max-width: 520px;
+    margin: 25px auto;
+    text-align: center;
+}
+
+.system-box {
+    background: #102f4a;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 6px 0;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 10px #38bdf833;
+}
+
+.system-box small {
+    display: inline-block;
+    margin-top: 5px;
+    color: #bae6fd;
+    font-weight: normal;
+}
+
+.flow-arrow {
+    color: #38bdf8;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.research-section ol,
+.research-section ul {
+    line-height: 1.9;
+}
+
+.system-box:hover {
+    background: #164e63;
+    transition: 0.3s;
+}/* Environmental and Market Analysis */
+
+.technical-card {
+    padding: 15px;
+    margin: 14px 0;
+    background: #10243b;
+    border: 1px solid #38bdf8;
+    border-left: 4px solid #38bdf8;
+    border-radius: 8px;
+}
+
+.technical-card h3 {
+    color: #7dd3fc;
+}
+
+.research-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.research-table th,
+.research-table td {
+    padding: 12px;
+    border: 1px solid #38bdf8;
+    text-align: left;
+}
+
+.research-table th {
+    background: #164e63;
+    color: white;
+}
+
+.research-table td {
+    background: #10243b;
+    color: white;
+}
+
+.research-section a {
+    color: #7dd3fc;
+    text-decoration: underline;
+}/* Integrated Virtual Sputtering Chamber */
+
+.virtual-lab select,
+.virtual-lab input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin: 8px 0 15px;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    background: #071a2e;
+    color: white;
+}
+
+.chamber {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: 410px;
+    margin: 25px auto;
+    overflow: hidden;
+    border: 4px solid #94a3b8;
+    border-radius: 35px;
+    background: radial-gradient(circle, #193b58, #07111f);
+    box-shadow: inset 0 0 30px #000;
+}
+
+.chamber-label {
+    position: absolute;
+    top: 8px;
+    width: 100%;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sim-target {
+    position: absolute;
+    z-index: 4;
+    top: 40px;
+    left: 15%;
+    width: 70%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 7px;
+    text-align: center;
+    background: #64748b;
+    color: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+.sim-target span,
+.sim-substrate span {
+    display: block;
+    font-size: 11px;
+}
+
+.sim-target strong {
+    display: block;
+    color: #fef08a;
+    margin-top: 4px;
+}
+
+.plasma-zone {
+    position: absolute;
+    top: 105px;
+    left: 10%;
+    width: 80%;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #38bdf855, #2563eb22, transparent);
+}
+
+.argon-label {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #bae6fd;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.sim-substrate {
+    position: absolute;
+    bottom: 28px;
+    left: 15%;
+    width: 70%;
+    min-height: 42px;
+    z-index: 4;
+    padding: 6px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    background: #475569;
+    border: 2px solid #38bdf8;
+}
+
+.sim-film {
+    width: 100%;
+    height: 0;
+    margin-top: 3px;
+    background: linear-gradient(90deg, #facc15, #f97316);
+    box-shadow: 0 0 12px #facc15;
+    transition: height 0.3s;
+}
+
+.sim-particle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    z-index: 3;
+    animation-duration: 1.4s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.sim-ion {
+    background: #facc15;
+    box-shadow: 0 0 9px #facc15;
+    animation-name: ionToTarget;
+}
+
+.sim-atom {
+    background: #fb923c;
+    box-shadow: 0 0 10px #fb923c;
+    animation-name: atomToSubstrate;
+}
+
+@keyframes ionToTarget {
+    from { transform: translateY(180px); opacity: 1; }
+    to { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes atomToSubstrate {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(180px); opacity: 0; }
+}
+
+.simulation-running .plasma-zone {
+    animation: plasmaPulse 1s infinite alternate;
+}
+
+@keyframes plasmaPulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}/* Material-specific target and film appearance */
+
+.sim-target {
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.sim-film {
+    transition: height 0.3s, background 0.3s;
+}
+
+.sim-target.material-copper {
+    background: #b87333;
+    border-color: #f5c28b;
+}
+
+.sim-target.material-aluminium {
+    background: #9ca3af;
+    border-color: #e5e7eb;
+}
+
+.sim-target.material-titanium {
+    background: #64748b;
+    border-color: #cbd5e1;
+}
+
+.sim-target.material-nickel {
+    background: #a3a3a3;
+    border-color: #f5f5f5;
+}
+
+.sim-target.material-germanium {
+    background: #475569;
+    border-color: #94a3b8;
+}
+
+.sim-film.film-copper {
+    background: linear-gradient(90deg, #b87333, #e6a15c);
+}
+
+.sim-film.film-aluminium {
+    background: linear-gradient(90deg, #9ca3af, #e5e7eb);
+}
+
+.sim-film.film-titanium {
+    background: linear-gradient(90deg, #64748b, #cbd5e1);
+}
+
+.sim-film.film-nickel {
+    background: linear-gradient(90deg, #737373, #d4d4d4);
+}
+
+.sim-film.film-germanium {
+    background: linear-gradient(90deg, #475569, #94a3b8);
+}

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Sputtering Research Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DC Sputtering Research Laboratory</h1>
+        <p>DC Power Supply and Thin Film Deposition Research Project</p>
+    </header>
+    <div class="technical-card experiment-report">
+    <h3>Research Experiment Report</h3>
+
+    <p>Experiment ID: <strong id="reportID">Not Generated</strong></p>
+    <p>Target Material: <strong id="reportMaterial">-</strong></p>
+    <p>Deposition Rate: <strong id="reportRate">-</strong></p>
+    <p>Deposition Time: <strong id="reportTime">-</strong></p>
+    <p>Calculated Film Thickness: <strong id="reportThickness">-</strong></p>
+    <p>Experiment Status: <strong id="reportStatus">Not Generated</strong></p>
+
+    <button onclick="generateExperimentReport()">
+        Generate Experiment Report
+    </button>
+
+    <button onclick="window.print()">
+        Print / Save as PDF
+    </button>
+</div>
+<section class="welcome science">
+    <h2>Fundamentals of DC Sputtering</h2>
+
+    <h3>What is DC Sputtering?</h3>
+    <p>
+        DC sputtering is a physical vapour deposition (PVD)
+        technique. Energetic ions bombard a target material,
+        causing atoms to be ejected and deposited on a substrate.
+    </p>
+
+    <h3>Basic Process</h3>
+    <ul>
+        <li>Vacuum is created inside the deposition chamber.</li>
+        <li>Argon gas is introduced at controlled pressure.</li>
+        <li>A plasma is generated using an electric field.</li>
+        <li>Positive argon ions bombard the target.</li>
+        <li>Ejected target atoms travel towards the substrate.</li>
+        <li>A thin film gradually forms on the substrate.</li>
+    </ul>
+
+    <h4>Electrical Energy</h4>
+<p><strong>E = P × t = V × I × t</strong></p>
+<p>
+    E = Energy (J), P = Power (W),
+    V = Voltage (V), I = Current (A),
+    t = Time (seconds).
+</p>
+    <p>
+        To study modular DC power supply architecture,
+        sputtering physics, material selection and thin-film
+        deposition through a virtual research laboratory.
+    </p>
+</section>
+<section class="welcome comparison">
+    <h2>DC Sputtering Technology Comparison</h2>
+
+    <p>Select a sputtering technology to understand its working principle.</p>
+
+    <div class="mode-buttons">
+        <button onclick="showModeInfo('diode')">
+            DC Diode Sputtering
+        </button>
+
+        <button onclick="showModeInfo('magnetron')">
+            DC Magnetron Sputtering
+        </button>
+    </div>
+
+    <div id="modeInfo">
+        <h3>Technology Overview</h3>
+        <p>Select a technology above to view its details.</p>
+    </div>
+
+    <h3>Key Differences</h3>
+
+    <ul>
+        <li>DC Diode: Does not require magnetic confinement.</li>
+        <li>DC Magnetron: Uses magnetic fields to confine electrons near the target.</li>
+        <li>Both techniques use energetic ions to sputter target atoms.</li>
+        <li>Both generally require conductive targets for conventional DC operation.</li>
+    </ul>
+</section>
+<section class="welcome material-section">
+    <h2>Target Material Selection</h2>
+
+    <p>Select a conductive target material for DC sputtering research.</p>
+
+    <label for="material">Select Target Material:</label>
+
+    <select id="material" onchange="showMaterialInfo()">
+        <option value="copper">Copper (Cu)</option>
+        <option value="aluminium">Aluminium (Al)</option>
+        <option value="titanium">Titanium (Ti)</option>
+        <option value="nickel">Nickel (Ni)</option>
+    </select>
+
+    <div id="materialInfo">
+        <h3>Copper (Cu)</h3>
+        <p>Density: 8.96 g/cm³</p>
+        <p>Category: Conductive metal</p>
+    </div>
+</section>
+
+<section class="welcome deposition-section">
+    <h2>Thin Film Thickness Calculator</h2>
+
+    <p>Estimated thickness = Deposition rate × Deposition time</p>
+
+    <label for="rate">Deposition Rate (nm/min):</label>
+    <input type="number" id="rate" placeholder="Example: 5">
+
+    <label for="duration">Deposition Time (minutes):</label>
+    <input type="number" id="duration" placeholder="Example: 10">
+
+    <button onclick="calculateThickness()">
+        Calculate Film Thickness
+    </button>
+
+    <p id="thicknessResult">Estimated Thickness: --</p>
+</section><section class="welcome research-section">
+    <h2>Commercial Market Comparison</h2>
+    <p>Comparison of commercial research sputtering platforms and the proposed modular research concept.</p>
+
+    <div class="table-wrap">
+        <table class="research-table">
+            <tr>
+                <th>Parameter</th>
+                <th>AJA Orion Series</th>
+                <th>Kurt J. Lesker Platforms</th>
+                <th>Proposed Research Concept</th>
+            </tr>
+            <tr>
+                <td>System Type</td>
+                <td>Research magnetron sputtering</td>
+                <td>Research and industrial thin-film systems</td>
+                <td>Modular conceptual DC sputtering system</td>
+            </tr>
+            <tr>
+                <td>Power Options</td>
+                <td>Configuration dependent</td>
+                <td>DC, RF and pulsed DC options</td>
+                <td>To be specified through design study</td>
+            </tr>
+            <tr>
+                <td>Vacuum System</td>
+                <td>HV / UHV configurations</td>
+                <td>Configuration dependent</td>
+                <td>Conceptual subsystem</td>
+            </tr>
+            <tr>
+                <td>Process Monitoring</td>
+                <td>Computer control options</td>
+                <td>Monitoring and control options</td>
+                <td>Virtual interface and calculation tools</td>
+            </tr>
+            <tr>
+                <td>Published Price</td>
+                <td>USD 125,000–350,000</td>
+                <td>Quotation required</td>
+                <td>Not yet estimated</td>
+            </tr>
+            <tr>
+                <td>Development Status</td>
+                <td>Commercial product</td>
+                <td>Commercial product platforms</td>
+                <td>Academic conceptual project</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Market Comparison Findings</h3>
+    <ul>
+        <li>Commercial systems offer integrated vacuum, power and process-control subsystems.</li>
+        <li>Commercial configurations can include multiple sputtering sources and substrate-control options.</li>
+        <li>The proposed project focuses on modular architecture, educational calculations and virtual-lab visualization.</li>
+        <li>Cost and performance advantages cannot be established until a complete design, bill of materials and experimental testing are available.</li>
+    </ul>
+
+    <h3>Reference Websites</h3>
+    <p><a href="https://www.ajaint.com/systems-sputtering" target="_blank">AJA International — Sputtering Systems</a></p>
+    <p><a href="https://www.lesker.com/process-equipment-division/thin-film-systems/custom-thin-film-deposition-systems-capabilities.cfm" target="_blank">Kurt J. Lesker — Thin Film Systems</a></p>
+</section>
+    <main><section class="welcome research-section">
+    <h2>Environmental Impact Analysis</h2>
+    <p>Assessment of the major resource and environmental factors associated with DC sputtering technology.</p>
+
+    <div class="technical-card">
+        <h3>1. Electrical Energy Consumption</h3>
+        <p>Power supplies, vacuum pumps and cooling systems consume electrical energy.</p>
+        <p><strong>Energy = Power × Operating Time</strong></p>
+    </div>
+
+    <div class="technical-card">
+        <h3>2. Argon Gas Consumption</h3>
+        <p>Argon is used as the process gas. Gas consumption depends on flow rate and process duration.</p>
+        <p><strong>Gas Used = Flow Rate × Time</strong></p>
+    </div>
+
+    <div class="technical-card">
+        <h3>3. Target Material Utilization</h3>
+        <p>Some target material may remain unused or be deposited on chamber surfaces and fixtures.</p>
+        <p>Material utilization should be evaluated through measured mass balance.</p>
+    </div>
+
+    <div class="technical-card">
+        <h3>4. Vacuum and Cooling Systems</h3>
+        <p>Vacuum pumps and cooling equipment contribute to energy demand and maintenance requirements.</p>
+    </div>
+
+    <div class="technical-card">
+        <h3>5. Waste Management</h3>
+        <p>Spent targets, contaminated chamber components and process waste should be handled according to laboratory waste procedures.</p>
+    </div>
+
+    <h3>Environmental Improvement Opportunities</h3>
+    <ul>
+        <li>Monitor energy consumption per deposition run.</li>
+        <li>Optimize process duration using measured deposition rates.</li>
+        <li>Track argon consumption and identify unnecessary gas use.</li>
+        <li>Evaluate target utilization and material recovery options.</li>
+        <li>Maintain vacuum pumps and cooling systems efficiently.</li>
+    </ul>
+
+    <p class="lab-note">
+        This is a qualitative assessment. Quantitative environmental claims require measured energy, gas and material-consumption data.
+    </p>
+</section><!-- RESEARCH OBJECTIVES AND SYSTEM ARCHITECTURE -->
+
+<section class="welcome research-section">
+    <h2>Research Objectives</h2>
+
+    <p>
+        The main objective of this research is to study and develop
+        a conceptual modular DC power supply and DC sputtering system
+        supported by an interactive virtual laboratory.
+    </p>
+
+    <h3>Specific Objectives</h3>
+    <ul>
+        <li>Study the fundamentals of DC sputtering technology.</li>
+        <li>Understand DC diode and DC magnetron sputtering.</li>
+        <li>Study the functional requirements of a modular DC power supply.</li>
+        <li>Analyze conductive target materials and their properties.</li>
+        <li>Estimate deposition rate, film thickness and power density.</li>
+        <li>Study material utilization and environmental impact.</li>
+        <li>Develop an interactive conceptual virtual sputtering laboratory.</li>
+        <li>Compare the proposed concept with commercial sputtering systems.</li>
+    </ul>
+
+    <h3>Research Methodology</h3>
+    <ol>
+        <li>Literature review and study of sputtering fundamentals.</li>
+        <li>Identification of system requirements.</li>
+        <li>Conceptual design of the modular system.</li>
+        <li>Mathematical calculations and parameter estimation.</li>
+        <li>Development of the virtual laboratory interface.</li>
+        <li>Software testing and technical comparison.</li>
+    </ol>
+</section>
+
+<section class="welcome research-section">
+    <h2>Conceptual System Architecture</h2>
+    <p>
+        The following diagram represents the functional flow
+        of a conceptual DC sputtering research system.
+    </p>
+
+    <div class="system-flow">
+        <div class="system-box">DC Power Supply<br>
+            <small>Regulated DC output</small>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="system-box">Target / Cathode<br>
+            <small>Conductive target material</small>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="system-box">Argon Plasma Region<br>
+            <small>Ionization and ion bombardment</small>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="system-box">Substrate Holder<br>
+            <small>Substrate support</small>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="system-box">Thin Film Deposition<br>
+            <small>Film formation and measurement</small>
+        </div>
+    </div>
+
+    <h3>Supporting Subsystems</h3>
+    <ul>
+        <li>Vacuum chamber and pumping system</li>
+        <li>Argon gas delivery and pressure monitoring</li>
+        <li>Voltage and current monitoring</li>
+        <li>Cooling and thermal management</li>
+        <li>Safety interlocks and emergency shutdown</li>
+    </ul>
+
+    <p class="lab-note">
+        Educational conceptual architecture only. This is not a
+        physical wiring diagram or an approved hardware design.
+    </p>
+</section>
+        <section class="welcome">
+            <h2>Welcome to My Research Project</h2>
+
+            <p>
+                This project focuses on the development of a
+                modular DC power supply and DC sputtering system.
+            </p>
+
+            <h3>Research Modules</h3>
+
+            <ul>
+                <li>DC Power Supply Design</li>
+                <li>DC Diode Sputtering</li>
+                <li>DC Magnetron Sputtering</li>
+                <li>Material Selection and Analysis</li>
+                <li>Physics and Mathematical Calculations</li>
+                <li>Environmental Impact Analysis</li>
+                <li>Cost and Performance Comparison</li>
+            </ul>
+
+            <p class="status">
+                Project Status: Initial Development
+            </p>
+        </section>
+    </main><section class="welcome research-section">
+    <h2>Advanced Deposition Calculations</h2>
+
+    <h3>1. Deposition Rate Calculator</h3>
+    <label>Film Thickness (nm)</label>
+    <input type="number" id="rateThickness" min="0" placeholder="Enter thickness">
+
+    <label>Deposition Time (minutes)</label>
+    <input type="number" id="rateTime" min="0" placeholder="Enter time">
+
+    <button onclick="calculateDepositionRate()">Calculate Deposition Rate</button>
+    <p id="rateResult">Deposition Rate: --</p>
+
+    <hr>
+
+    <h3>2. Film Thickness Calculator</h3>
+    <label>Deposition Rate (nm/min)</label>
+    <input type="number" id="filmRate" min="0" placeholder="Enter rate">
+
+    <label>Deposition Time (minutes)</label>
+    <input type="number" id="filmTime" min="0" placeholder="Enter time">
+
+    <button onclick="calculateFilmThickness()">Calculate Film Thickness</button>
+    <p id="filmResult">Film Thickness: --</p>
+
+    <hr>
+
+    <h3>3. Power Density Calculator</h3>
+    <label>Input Power (Watts)</label>
+    <input type="number" id="densityPower" min="0" placeholder="Enter power">
+
+    <label>Target Area (cm²)</label>
+    <input type="number" id="targetArea" min="0" placeholder="Enter target area">
+
+    <button onclick="calculatePowerDensity()">Calculate Power Density</button>
+    <p id="densityResult">Power Density: --</p>
+
+    <hr>
+
+    <h3>4. Material Utilization Calculator</h3>
+    <label>Deposited Material Mass (g)</label>
+    <input type="number" id="depositedMass" min="0" placeholder="Enter deposited mass">
+
+    <label>Target Material Consumed (g)</label>
+    <input type="number" id="consumedMass" min="0" placeholder="Enter consumed mass">
+
+    <button onclick="calculateMaterialUtilization()">Calculate Utilization</button>
+    <p id="utilizationResult">Material Utilization: --</p>
+
+    <p class="lab-note">
+        These calculators use user-entered values for educational estimates.
+        Actual deposition results require experimental measurements.
+    </p>
+</section>
+    <section class="welcome virtual-lab">
+    <h2>Interactive Virtual Sputtering Laboratory</h2>
+    <p>Select a target material and simulate the conceptual deposition process.</p>
+
+    <label for="simMaterial">Select Target Material</label>
+    <select id="simMaterial" onchange="updateSimMaterial()">
+        <option value="Copper" data-symbol="Cu">Copper (Cu)</option>
+        <option value="Aluminium" data-symbol="Al">Aluminium (Al)</option>
+        <option value="Titanium" data-symbol="Ti">Titanium (Ti)</option>
+        <option value="Nickel" data-symbol="Ni">Nickel (Ni)</option>
+        <option value="Germanium" data-symbol="Ge">Germanium (Ge)</option>
+    </select>
+
+    <label for="simRate">Deposition Rate (nm/min)</label>
+    <input id="simRate" type="number" min="0.01" step="0.1" value="5">
+
+    <label for="simTime">Deposition Time (minutes)</label>
+    <input id="simTime" type="number" min="0.1" step="0.1" value="10">
+
+    <div class="chamber" id="simChamber">
+        <div class="chamber-label">VACUUM CHAMBER</div>
+
+        <div class="sim-target">
+            <span>CATHODE / TARGET</span>
+            <strong id="simTargetName">COPPER (Cu)</strong>
+        </div>
+
+        <div class="plasma-zone">
+            <span class="argon-label">ARGON PLASMA</span>
+            <div id="simParticles"></div>
+        </div>
+
+        <div class="sim-substrate">
+            <span>SUBSTRATE</span>
+            <div id="simFilm" class="sim-film"></div>
+        </div>
+    </div>
+
+    <div class="mode-buttons">
+        <button onclick="startDepositionSimulation()">Start Deposition</button>
+        <button onclick="stopDepositionSimulation()">Stop</button>
+        <button onclick="resetDepositionSimulation()">Reset</button>
+    </div>
+
+    <div class="technical-card">
+        <h3>Live Deposition Results</h3>
+        <p>Selected Material: <strong id="simResultMaterial">Copper (Cu)</strong></p>
+        <p>Deposition Rate: <strong id="simResultRate">5 nm/min</strong></p>
+        <p>Deposition Time: <strong id="simResultTime">10 min</strong></p>
+        <p>Calculated Film Thickness:
+            <strong id="simThickness">0 nm</strong>
+        </p>
+        <p>Simulation Status:
+            <strong id="simStatus">Stopped</strong>
+        </p>
+    </div>
+
+    <p class="lab-note">
+        Educational visualization only. Particle motion is illustrative.
+        Film thickness is calculated from the entered rate and elapsed
+        simulated time; it is not a measured deposition result.
+    </p>
+</section>
+</section>
+<section class="welcome">
+    <h2>DC Power Calculator</h2>
+
+    <h3>Power Calculation (P = V × I)</h3>
+
+    <label>Voltage (Volts)</label>
+    <input type="number" id="voltage" placeholder="Enter voltage">
+
+    <label>Current (Amperes)</label>
+    <input type="number" id="current" placeholder="Enter current">
+
+    <button onclick="calculatePower()">Calculate Power</button>
+
+    <p id="powerResult">Power: --</p>
+
+    <h3>Energy Calculation (E = P × t)</h3>
+
+    <label>Power (Watts)</label>
+    <input type="number" id="energyPower" placeholder="Enter power">
+
+    <label>Time (Seconds)</label>
+    <input type="number" id="time" placeholder="Enter time">
+
+    <button onclick="calculateEnergy()">Calculate Energy</button>
+
+    <p id="energyResult">Energy: --</p>
+</section>
+    <footer>
+        <p>DC Sputtering Research Project | 2026</p>
+    </footer>
+
+<section class="welcome">
+    <h2>Research Experiment Dashboard</h2>
+    <p>Monitor and compare virtual sputtering experiments.</p>
+
+    <div class="technical-card">
+        <h3>Current Experiment Summary</h3>
+        <p>Total Experiments: <strong id="totalExperiments">0</strong></p>
+        <p>Latest Material: <strong id="latestMaterial">-</strong></p>
+        <p>Latest Film Thickness: <strong id="latestThickness">-</strong></p>
+
+        <button onclick="saveExperimentToHistory()">
+            Save Current Experiment
+        </button>
+    </div>
+
+    <div class="technical-card">
+        <h3>Experiment History</h3>
+        <div style="overflow-x:auto;">
+            <table class="research-table">
+                <thead>
+                    <tr>
+                        <th>Experiment ID</th>
+                        <th>Material</th>
+                        <th>Rate (nm/min)</th>
+                        <th>Time (min)</th>
+                        <th>Thickness (nm)</th>
+                    </tr>
+                </thead>
+                <tbody id="experimentHistory">
+                    <tr>
+                        <td colspan="5">No experiments saved yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<div class="technical-card">
+    <h3>Film Thickness Comparison Graph</h3>
+    <p>Compare calculated film thickness across saved experiments.</p>
+    <canvas id="thicknessChart" width="700" height="320"
+        style="width:100%; max-width:700px;"></canvas>
+
+    <p id="graphMessage">Save experiments to generate the graph.</p>
+</div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
